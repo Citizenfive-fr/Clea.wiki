@@ -73,6 +73,7 @@ Fais-le régulièrement, et automatise-le si tu peux : une sauvegarde qui n'exis
 
 - **Sur le serveur** : `docker compose exec app ./clea backup-verify` vérifie toutes les sauvegardes du dossier.
 - **Ta clé** : dans la page **Sauvegardes**, « Vérifier ma clé de sauvegarde » (compte propriétaire). Rien n'est modifié : c'est pour savoir avant d'en avoir besoin si ta clé est la bonne.
+- **La restauration** : une sauvegarde n'est utile que si elle se restaure. De temps en temps (par exemple tous les six mois, et après un changement de clé), restaure une copie sur une installation de test, en suivant la procédure plus bas : c'est la seule façon de savoir que tout fonctionnera le jour où tu en auras besoin.
 
 ## Remplacer la clé de sauvegarde
 
