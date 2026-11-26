@@ -1,23 +1,36 @@
-# Cléa
+# Documentation de Cléa
 
-Cléa est un outil **open-source** et **auto-hébergé** pour aider les entreprises à se mettre en conformité avec le RGPD.
+Ce wiki explique comment installer Cléa, la faire tourner et protéger les données qu'elle contient. Pour découvrir le projet (ce qu'il est, pourquoi il existe), commence par le [README](https://git.citizenfive.fr/Citizenfive-fr/Clea).
 
-Pas d'abonnement, pas de prestataire tiers, pas de télémétrie. Tes données restent sur ton serveur, point.
+## Sommaire
 
-## Pourquoi Cléa existe
+### Installer et faire tourner Cléa
+Pour la personne qui installe et gère Cléa sur un serveur.
 
-La plupart des entreprises ne sont pas en conformité RGPD, pas par mauvaise volonté, mais parce que les outils disponibles sont soit trop complexes, soit trop chers, soit des SaaS fermés dont on ne sait pas grand-chose de ce qu'ils font des informations qu'on leur confie. Pour un outil censé aider à protéger des données personnelles, c'est un comble.
+- [Installation](Installation) : serveur, Docker, HTTPS, premier lancement
+- [Configuration](Configuration) : toutes les variables, leur rôle et leur valeur par défaut
+- [Mettre à jour](Mettre-à-jour) : versions, notes de release, PostgreSQL, désinstaller
 
-Cléa propose une autre voie : un outil libre, que tu héberges toi-même, et dont tu gardes le contrôle de bout en bout.
+### Protéger les données
+- [Chiffrement](Chiffrement) : ce qui est chiffré, les trois clés, que faire si tu en perds une
+- [Sauvegardes](Sauvegardes) : activer, copier ailleurs, vérifier, restaurer
 
-## Ce que fait Cléa
+### Administrer
+- [Console d'administration](Console-d-administration) : `clea console` et les commandes pour gérer Cléa sur le serveur
 
-- **Comprendre le RGPD** : les grands principes, les concepts clés, les droits des personnes et les obligations des entreprises, expliqués sans jargon inutile.
-- **Se mettre en conformité** : un accompagnement pas à pas, des premières démarches au suivi dans le temps.
+### Utiliser Cléa
+- [App de bureau](App-de-bureau) : installer, changer de serveur, raccourcis
 
-## Dans ce wiki
+### Confiance et transparence
+- [Vérifier les téléchargements](Vérifier-les-téléchargements) : signatures de l'image et de l'app
+- [Connexions sortantes](Connexions-sortantes) : tout ce qui sort, et quand
+- Protection des données (à venir) : qui est responsable de quoi, et tout ce qui touche au RGPD pour le projet lui-même
 
-- **[Installation et désinstallation](Installation)** : déployer Cléa avec Docker, le mettre à jour, le désinstaller proprement.
-- **[Signaler un problème](Signaler-un-problème)** : bug technique, erreur juridique ou simple question, on t'explique où et comment le déclarer.
+### Participer
+- [Signaler un problème](Signaler-un-problème) : bug, erreur juridique ou question
 
-Pour une présentation plus complète du projet (contexte, choix techniques, place de l'IA dans le développement), consulte le [README](https://github.com/Citizenfivefr/Clea#readme) du dépôt.
+## Un projet indépendant
+
+Je suis DPO de métier, ce qui a motivé la création de cet outil. Ce projet est indépendant de mon activité de DPO : il est utilisable entièrement sans recourir à mes services. L'outil t'accompagne dans ta conformité, mais il ne la garantit pas, ne la fait pas à ta place et ne remplace pas l'avis d'un professionnel ; chaque organisation reste responsable de ses traitements (conformément au RGPD).
+
+Ce qui encadre l'utilisation de Cléa, c'est sa licence : l'[AGPL-3.0](https://git.citizenfive.fr/Citizenfive-fr/Clea/src/branch/main/LICENSE).

@@ -1,0 +1,59 @@
+# Vérifier les téléchargements
+
+L'image Docker et l'app de bureau sont **signées** par le projet. Vérifier la signature prouve que ce que tu télécharges vient bien du projet et n'a pas été modifié en route, même si le serveur de téléchargement était compromis. C'est facultatif, mais conseillé pour un outil qui garde des données de conformité.
+
+## Ce qu'il te faut
+
+- **cosign**, version 3 ou plus récente : souvent dans les paquets de ta distribution, sinon sur les [releases de cosign](https://github.com/sigstore/cosign/releases).
+- **La clé publique du projet**, `cosign.pub` :
+
+  ```bash
+  curl -fsSLO https://git.citizenfive.fr/Citizenfive-fr/Clea/raw/branch/main/cosign.pub
+  ```
+
+- `sha256sum`, déjà présent sur Linux, pour l'app de bureau.
+
+## L'image Docker
+
+Remplace `X.Y.Z` par la version que tu installes :
+
+```bash
+cosign verify --key cosign.pub git.citizenfive.fr/citizenfive-fr/clea:X.Y.Z
+```
+
+Si tout va bien, cosign affiche :
+
+```
+Verification for git.citizenfive.fr/citizenfive-fr/clea:X.Y.Z --
+The following checks were performed on each of these signatures:
+  - The cosign claims were validated
+  - Existence of the claims in the transparency log was verified offline
+  - The signatures were verified against the specified public key
+```
+
+Si l'image n'est pas signée par le projet, cosign affiche une erreur (`no matching signatures`).
+
+Sur la [page du paquet](https://git.citizenfive.fr/Citizenfive-fr/-/packages/container/clea), les étiquettes qui commencent par `sha256-` et finissent par `.sig` sont ces signatures, pas des versions à installer.
+
+## L'app de bureau
+
+Dans la [release](https://git.citizenfive.fr/Citizenfive-fr/Clea/releases), télécharge, en plus du fichier de l'app (`.deb` ou `.AppImage`) :
+
+- `SHA256SUMS` : la liste des empreintes des fichiers de l'app ;
+- `SHA256SUMS.sigstore.json` : la signature de cette liste.
+
+Mets tout dans le même dossier, avec `cosign.pub`, puis :
+
+```bash
+cosign verify-blob --key cosign.pub --bundle SHA256SUMS.sigstore.json SHA256SUMS
+sha256sum -c --ignore-missing SHA256SUMS
+```
+
+- La première commande prouve que la liste des empreintes vient du projet. Réponse attendue : `Verified OK`.
+- La seconde vérifie que ton fichier correspond à la liste. Réponse attendue, par exemple : `clea_X.Y.Z_amd64.deb: OK`.
+
+Les deux doivent réussir.
+
+## Si la vérification échoue
+
+N'installe pas le fichier. Retélécharge-le depuis la forge, et vérifie que `cosign.pub` vient bien de l'adresse ci-dessus. Si l'échec continue, c'est peut-être une tentative de fausse version : préviens le projet sans l'annoncer publiquement, comme expliqué dans [SECURITY.md](https://git.citizenfive.fr/Citizenfive-fr/Clea/src/branch/main/SECURITY.md).

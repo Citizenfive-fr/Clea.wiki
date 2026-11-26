@@ -1,23 +1,31 @@
 # Signaler un problème
 
-Tu as trouvé un bug, une erreur juridique, ou tu as juste une question ? Ouvre une issue sur GitHub, en choisissant le bon modèle. Ça aide à trier et traiter ta demande plus vite.
+Les retours se font dans les [issues de la forge](https://git.citizenfive.fr/Citizenfive-fr/Clea/issues) du projet (il faut un compte sur la forge). Le dépôt GitHub n'est qu'une copie : ses issues sont fermées.
 
-## Bug ou suggestion technique
+## Une faille de sécurité ?
 
-Pour tout ce qui touche au fonctionnement de l'application : un bug, un écran cassé, une lenteur, une amélioration technique.
+**N'ouvre pas d'issue** : elle serait visible par tout le monde avant d'être corrigée. Écris directement au projet, comme expliqué dans [SECURITY.md](https://git.citizenfive.fr/Citizenfive-fr/Clea/src/branch/main/SECURITY.md).
 
-Utilise le modèle **« Problème ou suggestion technique »**. Décris le problème, le comportement attendu, et les étapes pour le reproduire.
+## Choisir le bon modèle
 
-## Erreur ou suggestion juridique
+Quand tu crées une issue, la forge te propose trois modèles :
 
-Pour tout ce qui touche au contenu juridique de Cléa (RGPD, droits, obligations). Si tu repères une erreur, une imprécision ou un manque dans ce contenu, ce retour est précieux.
+| Modèle | Pour |
+|---|---|
+| **Problème ou suggestion technique** | un bug, un écran cassé, une lenteur, une amélioration technique. Décris le problème, ce que tu attendais, et les étapes pour le reproduire. |
+| **Erreur ou suggestion juridique** | une erreur, une imprécision ou un manque dans le contenu juridique (RGPD, droits, obligations). Indique le texte concerné, ce qui ne va pas, et ta source (texte officiel, décision de la CNIL…). |
+| **Autre** | une question, une idée, ou ce qui ne rentre dans aucune des deux catégories. |
 
-Utilise le modèle **« Erreur ou suggestion juridique »**. Indique le texte ou l'article concerné, ce qui est incorrect ou manquant, et la source sur laquelle tu t'appuies (lien officiel, décision CNIL, etc.).
+Avant d'en ouvrir une, regarde si une issue proche n'existe pas déjà.
 
-## Autre chose
+## Ce qui aide à corriger un bug
 
-Une question, une idée, ou un sujet qui ne rentre dans aucune des deux catégories ci-dessus ? Utilise le modèle **« Autre »**.
+- **Ta version de Cléa** : `curl http://127.0.0.1:8080/api/health` sur le serveur, ou en haut de la [Console d'administration](Console-d-administration).
+- **Comment Cléa est installée** : avec le `docker-compose.yml` du wiki, ou autrement.
+- **Les messages d'erreur**, s'il y en a : `docker compose logs app` sur le serveur.
 
-## Avant d'ouvrir une issue
+## Pas de données réelles
 
-Vérifie rapidement qu'une issue similaire n'existe pas déjà, pour éviter les doublons.
+Une issue est publique. **N'y colle jamais de données réelles** : ni données personnelles (noms, adresses email, adresses IP), ni contenu de ta conformité, ni clé, ni extrait du `.env`. Remplace-les par des exemples (`personne@exemple.fr`, `192.0.2.1`…), et relis les journaux avant de les copier : ils contiennent parfois des adresses ou des noms.
+
+Si tu as collé une donnée réelle par erreur, modifier l'issue ne suffit pas : la forge garde l'historique des modifications. Préviens le projet pour qu'elle soit supprimée.
