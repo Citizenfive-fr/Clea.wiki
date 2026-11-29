@@ -46,9 +46,9 @@ Pour revenir en arrière, il faut l'ancienne version **et** la sauvegarde faite 
 
 ## PostgreSQL
 
-Le `docker-compose.yml` fixe la version majeure de PostgreSQL (`postgres:18-alpine`). Les mises à jour de PostgreSQL 18 arrivent avec `docker compose pull`, sans rien à faire.
+Le `docker-compose.yml` fixe la version majeure de PostgreSQL (`postgres:19-alpine`). Les mises à jour de PostgreSQL 19 arrivent avec `docker compose pull`, sans rien à faire.
 
-**Ne change pas le numéro de version majeure** (par exemple `18` en `19`) : les données d'une version majeure ne sont pas lisibles par la suivante, et la base ne démarrerait plus. Passer à une nouvelle version majeure demande une procédure à part, qui sera expliquée ici quand Cléa la conseillera.
+**Ne change pas le numéro de version majeure** (par exemple `19` en `20`) : les données d'une version majeure ne sont pas lisibles par la suivante, et la base démarrerait vide. Passer à une nouvelle version majeure demande une procédure à part, qui sera expliquée ici quand Cléa la conseillera.
 
 ## Désinstaller
 

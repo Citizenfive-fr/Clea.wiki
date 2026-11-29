@@ -52,7 +52,7 @@ Tu peux aussi mettre la clé dans un fichier à part et indiquer son chemin avec
 ```yaml
 services:
   db:
-    image: postgres:18-alpine
+    image: postgres:19-alpine
     restart: unless-stopped
     environment:
       POSTGRES_DB: clea
