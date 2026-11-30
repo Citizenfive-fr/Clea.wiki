@@ -27,10 +27,11 @@ En haut, la console affiche l'état : Cléa **en marche** ou **arrêtée**, et l
 | 5 | Clé maîtresse perdue : récupérer avec la clé de secours | **oui** | taper `oui` |
 | 6 | Créer une nouvelle clé de secours | non | taper `oui` |
 | 7 | Vérifier les mises à jour | non | non |
+| 8 | Lire le journal d'audit | non | non |
 | a | Aide : toutes les commandes | | |
 | q | Quitter | | |
 
-Ce que fait chaque action, et quand l'utiliser : [Sauvegardes](Sauvegardes) pour 1 à 3, [Chiffrement](Chiffrement) pour 4 à 6, [Mettre à jour](Mettre-à-jour) pour 7.
+Ce que fait chaque action, et quand l'utiliser : [Sauvegardes](Sauvegardes) pour 1 à 3, [Chiffrement](Chiffrement) pour 4 à 6, [Mettre à jour](Mettre-à-jour) pour 7, et [Journal d'audit](#journal-daudit) plus bas pour 8.
 
 ## Les clés : toujours dans un fichier
 
@@ -51,6 +52,7 @@ Chaque action du menu existe en commande. Avec Docker :
 | `docker compose run --rm -T app recover - < secours.txt` | récupérer avec la clé de secours | **oui** |
 | `docker compose exec app ./clea new-recovery-key` | créer une nouvelle clé de secours | non |
 | `docker compose exec app ./clea update-check` | vérifier les mises à jour | non |
+| `docker compose exec app ./clea audit` | lire le journal d'audit | non |
 | `docker compose exec app ./clea help` | afficher l'aide | non |
 
 Deux façons de lancer :
@@ -59,3 +61,9 @@ Deux façons de lancer :
 - **`docker compose run --rm`** : dans un conteneur temporaire, supprimé à la fin. Pour les actions qui demandent que Cléa soit arrêtée (`docker compose stop app` d'abord).
 
 Le tiret (`-`) suivi de `<` et d'un fichier : ton terminal lit le fichier sur ton serveur et passe son contenu à Cléa. La clé ne s'affiche pas et ne reste pas dans l'historique du terminal.
+
+## Journal d'audit
+
+Cléa note les actions sensibles : connexions, comptes créés ou supprimés, double authentification activée ou désactivée, clés et réglages modifiés. Le contenu des modules n'y figure jamais, ni aucune adresse IP.
+
+Ce journal est chiffré dans la base, comme le reste des données. Pour le lire, utilise le choix 8 de la console ou `clea audit` : la commande le déchiffre avec la clé maîtresse et affiche les 50 dernières actions, de la plus récente à la plus ancienne, avec la date (UTC) et la personne qui a agi.

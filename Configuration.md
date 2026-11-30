@@ -15,8 +15,8 @@ docker compose up -d
 | `APP_KEY_FILE` | oui, ou `APP_SECRET_KEY` | aucune | fichier qui contient la clé maîtresse |
 | `SECURE_COOKIES` | non | `false` | cookie de session seulement en HTTPS |
 | `TRUST_PROXY` | non | `false` | lire l'adresse IP réelle derrière un reverse proxy |
-| `SESSION_DURATION_HOURS` | non | `24` | durée d'une session, en heures |
-| `INVITATION_DURATION_HOURS` | non | `72` | durée de validité d'une invitation, en heures |
+| `SESSION_DURATION_HOURS` | non | `24` | durée d'une session, en heures (de 1 à 168) |
+| `INVITATION_DURATION_HOURS` | non | `72` | durée de validité d'une invitation, en heures (de 1 à 336) |
 | `BACKUP_DIR` | non | aucune (sauvegardes désactivées) | dossier des sauvegardes chiffrées |
 
 `POSTGRES_PASSWORD` n'est pas lue par Cléa : elle sert seulement au `docker-compose.yml`, pour créer la base et construire `DATABASE_URL`.
@@ -84,13 +84,15 @@ Ne l'active que si **les deux conditions** sont réunies :
 
 ### `SESSION_DURATION_HOURS`
 
-Combien de temps une personne reste connectée, à partir de sa connexion, sans avoir à se reconnecter, en heures. Par défaut `24`. Une valeur plus courte est plus sûre sur des postes sensibles.
+Combien de temps une personne reste connectée, à partir de sa connexion, sans avoir à se reconnecter, en heures. Par défaut `24`, et de 1 à 168 heures (7 jours). Une valeur plus courte est plus sûre sur des postes sensibles.
 
 ### `INVITATION_DURATION_HOURS`
 
-Combien de temps un lien d'invitation (créé depuis **Équipe**) reste valable, en heures. Par défaut `72`. Passé ce délai, il faut en créer un nouveau.
+Combien de temps un lien d'invitation (créé depuis **Équipe**) reste valable, en heures. Par défaut `72`, et de 1 à 336 heures (14 jours). Passé ce délai, il faut en créer un nouveau.
 
-Pour ces deux variables, indique un nombre entier d'heures. Une valeur qui n'est pas un nombre est ignorée, et Cléa prend la valeur par défaut.
+Pour ces deux variables, indique un nombre entier d'heures. Si la valeur n'est pas un nombre ou sort des limites, **Cléa refuse de démarrer** et dit quelle variable corriger.
+
+Ce sont les valeurs par défaut de l'instance. Le propriétaire d'une organisation peut choisir d'autres durées, dans les mêmes limites, depuis la page **Administration** de Cléa.
 
 ## Sauvegardes
 

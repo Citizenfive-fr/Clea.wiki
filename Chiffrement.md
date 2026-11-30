@@ -6,18 +6,55 @@ Cléa chiffre le contenu sensible de ta base de données. Si quelqu'un récupèr
 
 Cléa est en pré-version : ce tableau peut encore évoluer, avec de nouvelles données au fil des modules ou des changements de protection. Les notes de chaque version le signalent.
 
-| Donnée | Protection | Détail |
-|---|---|---|
-| Contenu des modules de conformité (registre, analyses, demandes de droits…), à venir | **chiffré** | règle du projet : chaque module sera chiffré dès sa création, avec la clé de l'organisation |
-| Secret de la double authentification | **chiffré** | avec la clé de l'organisation |
-| Mots de passe | **empreinte** | jamais enregistrés tels quels : seulement une empreinte Argon2, dont on ne peut pas retrouver le mot de passe |
-| Sessions et liens d'invitation | **empreinte** | seulement une empreinte du jeton, pas le jeton lui-même |
-| [Sauvegardes](Sauvegardes) | **chiffré** | avec la clé de sauvegarde, que le serveur n'a pas |
-| Nom de l'organisation, noms d'utilisateur, adresses email, rôles | en clair | Cléa en a besoin pour la connexion et les invitations |
-| Page Comprendre le RGPD | non concerné | contenu fixe, le même pour tout le monde : aucune donnée de ton organisation |
-| Favoris de la page Actualités | en clair | liens, titres et sources d'articles publics |
-| Journal d'audit | en clair | seulement le type d'action sensible (invitation, suppression de compte, changement de mot de passe, déconnexion, téléchargement d'une sauvegarde…), le compte concerné et la date ; pas d'adresse IP |
-| Réglages des sauvegardes, dates (création, modification, expiration) | en clair | nécessaires au fonctionnement |
+**La règle : tout ce qui peut être chiffré l'est.** Une donnée reste en clair seulement quand la chiffrer rendrait Cléa inutilisable (le serveur doit pouvoir la lire sans clé, ou la comparer directement dans la base) ou n'aurait pas de sens (une clé publique est faite pour être connue). Une colonne dont Cléa n'a pas besoin n'est pas gardée.
+
+Voici toutes les colonnes de la base. Ce qui est **chiffré** l'est avec la clé de l'organisation.
+
+| Table | Colonne | Contenu | Protection | Pourquoi en clair |
+|---|---|---|---|---|
+| `organizations` | `id` | identifiant de l'organisation | en clair | relie l'organisation à ses comptes et à ses données |
+| `organizations` | `name` | nom de l'organisation | **chiffré** |  |
+| `organizations` | `require_2fa` | double authentification obligatoire | **chiffré** |  |
+| `organizations` | `session_hours`, `invitation_hours` | durées choisies dans Administration | **chiffré** |  |
+| `organizations` | `locked_key` | clé de l'organisation | **enfermée** | par la clé maîtresse |
+| `organizations` | `recovery_locked_key` | clé de l'organisation | **enfermée** | par la clé de secours |
+| `organizations` | `recovery_public_key` | partie publique de la clé de secours | en clair | une clé publique est faite pour être connue : elle permet d'enfermer, pas d'ouvrir |
+| `organizations` | `recovery_created_at`, `recovery_source`, `recovery_notice_pending` | date, origine et avertissement de la clé de secours | **chiffré** |  |
+| `users` | `id`, `organization_id` | identifiants | en clair | relient le compte à son organisation |
+| `users` | `email` | adresse email | **chiffré** |  |
+| `users` | `email_hash` | empreinte de l'email | **empreinte** | sert à la connexion et à éviter les doublons |
+| `users` | `username` | nom d'utilisateur | **chiffré** |  |
+| `users` | `username_hash` | empreinte du nom | **empreinte** | sert à éviter les doublons |
+| `users` | `role` | propriétaire, admin ou membre | **chiffré** |  |
+| `users` | `password_hash` | mot de passe | **empreinte** | Argon2 : on ne peut pas retrouver le mot de passe |
+| `users` | `totp_secret` | secret de la double authentification | **chiffré** |  |
+| `users` | `totp_enabled` | double authentification activée | **chiffré** |  |
+| `users` | `totp_last_step` | dernier code de double authentification utilisé (un compteur, pas le code) | en clair | empêche de réutiliser un code : la base le compare directement, sans clé |
+| `users` | `created_at` | date de création | **chiffré** |  |
+| `invitations` | `id`, `organization_id`, `invited_by` | identifiants | en clair | relient l'invitation à l'organisation et à la personne qui invite |
+| `invitations` | `email`, `username`, `role` | personne invitée | **chiffré** |  |
+| `invitations` | `email_hash` | empreinte de l'email | **empreinte** | sert à éviter les doublons |
+| `invitations` | `token_hash` | lien d'invitation | **empreinte** | seule une empreinte du lien est gardée |
+| `invitations` | `expires_at` | date d'expiration | en clair | Cléa supprime les invitations expirées directement dans la base |
+| `sessions` | `id`, `user_id` | identifiants | en clair | relient la session à son compte |
+| `sessions` | `token_hash` | jeton de connexion | **empreinte** | seule une empreinte du jeton est gardée |
+| `sessions` | `expires_at` | date d'expiration | en clair | Cléa vérifie et supprime les sessions expirées directement dans la base |
+| `news_favorites` | `id`, `organization_id`, `added_by` | identifiants | en clair | relient le favori à l'organisation et à la personne qui l'a gardé |
+| `news_favorites` | `link`, `title`, `source` | article gardé dans Actualités | **chiffré** |  |
+| `news_favorites` | `link_hash` | empreinte du lien | **empreinte** | sert à éviter les doublons |
+| `news_favorites` | `created_at` | date | **chiffré** |  |
+| `audit_logs` | `id`, `organization_id`, `user_id`, `resource_id` | identifiants | en clair | relient l'action à l'organisation, à la personne et à ce qui a été touché |
+| `audit_logs` | `action`, `resource_type` | type d'action sensible (connexion, invitation, suppression de compte, changement de clé…) | **chiffré** |  |
+| `audit_logs` | `created_at` | date | **chiffré** |  |
+| `backup_settings` | `id`, `organization_id` | identifiants | en clair | relient les réglages à l'organisation |
+| `backup_settings` | `public_key` | partie publique de la clé de sauvegarde | en clair | une clé publique est faite pour être connue : elle permet d'enfermer, pas d'ouvrir |
+| `backup_settings` | `frequency`, `month_day`, `week_day`, `retention_days` | réglages des sauvegardes | **chiffré** |  |
+| `backup_settings` | `key_created_at`, `last_backup_at` | dates de la clé et de la dernière sauvegarde | **chiffré** |  |
+| `setup_state` | `id`, `completed` | installation faite ou non | en clair | Cléa doit le savoir avant qu'aucune clé n'existe |
+
+### Les empreintes
+
+Pour te connecter, Cléa doit retrouver ton compte à partir de ton email, sans le garder en clair. Elle enregistre donc, à côté de l'email chiffré, une **empreinte** : une valeur calculée à partir de l'email et d'une clé tirée de la clé de l'organisation. Avec un email qu'on connaît déjà, on peut retrouver le compte ; avec l'empreinte seule, on ne peut pas retrouver l'email. Même principe pour les noms d'utilisateur et les liens des favoris.
 
 ## Les trois clés
 
@@ -29,7 +66,7 @@ Cléa est en pré-version : ce tableau peut encore évoluer, avec de nouvelles d
 
 Au démarrage, Cléa ouvre la clé de chaque organisation avec la clé maîtresse. Si elle n'y arrive pas (mauvaise clé, clé changée à la main), elle refuse de démarrer plutôt que de tourner sans pouvoir lire les données.
 
-Les techniques utilisées : AES-256-GCM pour le contenu, HPKE (X25519, HKDF-SHA256, AES-256-GCM) pour la clé de secours. Chaque valeur chiffrée est liée à sa ligne et à son organisation : copiée ailleurs dans la base, elle ne s'ouvre plus.
+Les techniques utilisées : AES-256-GCM pour le contenu, HMAC-SHA256 pour les empreintes, HPKE (X25519, HKDF-SHA256, AES-256-GCM) pour la clé de secours. Chaque valeur chiffrée est liée à sa ligne, à son champ et à son organisation : copiée ailleurs dans la base, elle ne s'ouvre plus.
 
 ## Garder les clés
 
