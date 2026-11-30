@@ -20,6 +20,8 @@ Voici toutes les colonnes de la base. Ce qui est **chiffré** l'est avec la clé
 | `organizations` | `recovery_locked_key` | clé de l'organisation | **enfermée** | par la clé de secours |
 | `organizations` | `recovery_public_key` | partie publique de la clé de secours | en clair | une clé publique est faite pour être connue : elle permet d'enfermer, pas d'ouvrir |
 | `organizations` | `recovery_created_at`, `recovery_source`, `recovery_notice_pending` | date, origine et avertissement de la clé de secours | **chiffré** |  |
+| `organizations` | `audit_retention_months` | durée de conservation du journal d'audit | **chiffré** |  |
+| `organizations` | `audit_chain_anchor` | numéro et empreinte de la dernière entrée du journal supprimée par la purge | en clair | point de départ de la chaîne du journal ; ne contient ni action ni date |
 | `users` | `id`, `organization_id` | identifiants | en clair | relient le compte à son organisation |
 | `users` | `email` | adresse email | **chiffré** |  |
 | `users` | `email_hash` | empreinte de l'email | **empreinte** | sert à la connexion et à éviter les doublons |
@@ -44,8 +46,10 @@ Voici toutes les colonnes de la base. Ce qui est **chiffré** l'est avec la clé
 | `news_favorites` | `link_hash` | empreinte du lien | **empreinte** | sert à éviter les doublons |
 | `news_favorites` | `created_at` | date | **chiffré** |  |
 | `audit_logs` | `id`, `organization_id`, `user_id`, `resource_id` | identifiants | en clair | relient l'action à l'organisation, à la personne et à ce qui a été touché |
-| `audit_logs` | `action`, `resource_type` | type d'action sensible (connexion, invitation, suppression de compte, changement de clé…) | **chiffré** |  |
+| `audit_logs` | `action`, `resource_type` | type d'action sensible (connexion, échec de connexion, invitation, suppression de compte, changement de clé…) | **chiffré** |  |
 | `audit_logs` | `created_at` | date | **chiffré** |  |
+| `audit_logs` | `seq` | numéro de l'entrée | en clair | sert à ranger le journal et à repérer une entrée manquante ; le nombre d'entrées se compte de toute façon |
+| `audit_logs` | `chain` | empreinte de l'entrée, liée à la précédente | **empreinte** | repère une entrée supprimée, déplacée ou modifiée |
 | `backup_settings` | `id`, `organization_id` | identifiants | en clair | relient les réglages à l'organisation |
 | `backup_settings` | `public_key` | partie publique de la clé de sauvegarde | en clair | une clé publique est faite pour être connue : elle permet d'enfermer, pas d'ouvrir |
 | `backup_settings` | `frequency`, `month_day`, `week_day`, `retention_days` | réglages des sauvegardes | **chiffré** |  |

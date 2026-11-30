@@ -31,7 +31,7 @@ En haut, la console affiche l'état : Cléa **en marche** ou **arrêtée**, et l
 | a | Aide : toutes les commandes | | |
 | q | Quitter | | |
 
-Ce que fait chaque action, et quand l'utiliser : [Sauvegardes](Sauvegardes) pour 1 à 3, [Chiffrement](Chiffrement) pour 4 à 6, [Mettre à jour](Mettre-à-jour) pour 7, et [Journal d'audit](#journal-daudit) plus bas pour 8.
+Ce que fait chaque action, et quand l'utiliser : [Sauvegardes](Sauvegardes) pour 1 à 3, [Chiffrement](Chiffrement) pour 4 à 6, [Mettre à jour](Mettre-à-jour) pour 7, et [Journal d'audit](#journal-d-audit) plus bas pour 8.
 
 ## Les clés : toujours dans un fichier
 
@@ -64,6 +64,15 @@ Le tiret (`-`) suivi de `<` et d'un fichier : ton terminal lit le fichier sur to
 
 ## Journal d'audit
 
-Cléa note les actions sensibles : connexions, comptes créés ou supprimés, double authentification activée ou désactivée, clés et réglages modifiés. Le contenu des modules n'y figure jamais, ni aucune adresse IP.
+Cléa note les actions sensibles : connexions et échecs de connexion, comptes créés ou supprimés, double authentification activée ou désactivée, clés et réglages modifiés. Le contenu des modules n'y figure jamais, ni aucune adresse IP. Lors d'un échec de connexion, rien de ce qui a été tapé n'est noté.
 
-Ce journal est chiffré dans la base, comme le reste des données. Pour le lire, utilise le choix 8 de la console ou `clea audit` : la commande le déchiffre avec la clé maîtresse et affiche les 50 dernières actions, de la plus récente à la plus ancienne, avec la date (UTC) et la personne qui a agi.
+Ce journal est chiffré dans la base, comme le reste des données. Il est aussi **chaîné** : chaque entrée porte un numéro et une empreinte liée à l'entrée précédente. Une entrée supprimée, déplacée ou modifiée dans la base casse la chaîne, et Cléa le signale.
+
+Les entrées plus anciennes que la durée de conservation (6 mois par défaut, de 1 à 36 mois, réglable dans la page **Administration**) sont supprimées automatiquement.
+
+Pour le lire depuis le serveur, utilise le choix 8 de la console ou `clea audit`. La commande le déchiffre avec la clé maîtresse et affiche :
+- l'état de la chaîne : intacte, ou le numéro de l'entrée où elle casse ;
+- les 50 dernières actions, de la plus récente à la plus ancienne, avec leur numéro, la date (UTC) et la personne qui a agi ;
+- l'empreinte de la dernière entrée. Note-la de temps en temps hors du serveur : si elle ne se retrouve plus un jour dans le journal, des entrées récentes ont été supprimées.
+
+Dans Cléa, le compte propriétaire lit le même journal dans la page **Journal d'audit**, avec des filtres par date, heure, personne et empreinte. Si la chaîne est cassée, il peut constater la rupture, avec son mot de passe : le constat est noté dans le journal, et une nouvelle rupture après lui redéclenche l'alerte.
