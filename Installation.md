@@ -145,7 +145,7 @@ Ouvre `https://clea.monentreprise.fr` : Cléa t'envoie sur la page d'installatio
 
 ## Et ensuite
 
-- Active la double authentification dans **Mon profil**, sur le compte propriétaire et sur ton compte de tous les jours.
+- Active la double authentification dans **Mon profil**, sur le compte propriétaire et sur ton compte de tous les jours. Les codes sont calculés en SHA-256.
 - Pour l'imposer à toute l'équipe, coche « Rendre la double authentification obligatoire pour toute l'équipe » dans **Administration**, avec le compte propriétaire. Une personne qui ne l'a pas encore activée ne peut alors plus qu'ouvrir **Mon profil** pour le faire.
 - Active les [Sauvegardes](Sauvegardes) et copie-les hors du serveur.
 - Invite ton équipe depuis **Équipe**.

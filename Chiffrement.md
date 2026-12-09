@@ -28,7 +28,7 @@ Voici toutes les colonnes de la base. Ce qui est **chiffré** l'est avec la clé
 | `users` | `username` | nom d'utilisateur | **chiffré** |  |
 | `users` | `username_hash` | empreinte du nom | **empreinte** | sert à éviter les doublons |
 | `users` | `role` | propriétaire, admin ou membre | **chiffré** |  |
-| `users` | `password_hash` | mot de passe | **empreinte** | Argon2 : on ne peut pas retrouver le mot de passe |
+| `users` | `password_hash` | mot de passe | **empreinte** | Argon2id : on ne peut pas retrouver le mot de passe |
 | `users` | `totp_secret` | secret de la double authentification | **chiffré** |  |
 | `users` | `totp_enabled` | double authentification activée | **chiffré** |  |
 | `users` | `totp_last_step` | dernier code de double authentification utilisé (un compteur, pas le code) | en clair | empêche de réutiliser un code : la base le compare directement, sans clé |
@@ -58,7 +58,7 @@ Voici toutes les colonnes de la base. Ce qui est **chiffré** l'est avec la clé
 
 ### Les empreintes
 
-Pour te connecter, Cléa doit retrouver ton compte à partir de ton email, sans le garder en clair. Elle enregistre donc, à côté de l'email chiffré, une **empreinte** : une valeur calculée à partir de l'email et d'une clé tirée de la clé de l'organisation. Avec un email qu'on connaît déjà, on peut retrouver le compte ; avec l'empreinte seule, on ne peut pas retrouver l'email. Même principe pour les noms d'utilisateur et les liens des favoris.
+Pour te connecter, Cléa doit retrouver ton compte à partir de ton email, sans le garder en clair. Elle enregistre donc, à côté de l'email chiffré, une **empreinte** : une valeur calculée à partir de l'email et d'une clé tirée de la clé de l'organisation. Avec un email qu'on connaît déjà, on peut retrouver le compte ; avec l'empreinte seule, on ne peut pas retrouver l'email. Même principe pour les noms d'utilisateur et les liens des favoris. Cette empreinte est un HMAC-SHA256.
 
 ## Les trois clés
 
@@ -70,7 +70,13 @@ Pour te connecter, Cléa doit retrouver ton compte à partir de ton email, sans 
 
 Au démarrage, Cléa ouvre la clé de chaque organisation avec la clé maîtresse. Si elle n'y arrive pas (mauvaise clé, clé changée à la main), elle refuse de démarrer plutôt que de tourner sans pouvoir lire les données.
 
-Les techniques utilisées : AES-256-GCM pour le contenu, HMAC-SHA256 pour les empreintes, HPKE (X25519, HKDF-SHA256, AES-256-GCM) pour la clé de secours. Chaque valeur chiffrée est liée à sa ligne, à son champ et à son organisation : copiée ailleurs dans la base, elle ne s'ouvre plus.
+Comment chaque clé fait son travail :
+
+- **Clé de l'organisation** : chiffre le contenu avec AES-256-GCM.
+- **Clé maîtresse** : enferme la clé de l'organisation avec AES-256-GCM.
+- **Clé de secours** : enferme la clé de l'organisation avec HPKE (ML-KEM-1024 + P-384, HKDF-SHA384, AES-256-GCM).
+
+Chaque valeur chiffrée est liée à sa ligne, à son champ et à son organisation : copiée ailleurs dans la base, elle ne s'ouvre plus.
 
 ## Garder les clés
 

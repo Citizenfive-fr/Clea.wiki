@@ -11,7 +11,14 @@ L'image Docker et l'app de bureau sont **signées** par le projet. Vérifier la 
   curl -fsSLO https://git.citizenfive.fr/Citizenfive-fr/Clea/raw/branch/main/cosign.pub
   ```
 
-- `sha256sum`, déjà présent sur Linux, pour l'app de bureau.
+- **OpenSSL**, version 3.5 ou plus récente.
+- **La clé publique du projet**, `slh-dsa.pub` :
+
+  ```bash
+  curl -fsSLO https://git.citizenfive.fr/Citizenfive-fr/Clea/raw/branch/main/slh-dsa.pub
+  ```
+
+- `sha512sum`, pour l'app de bureau.
 
 ## L'image Docker
 
@@ -39,20 +46,29 @@ Sur la [page du paquet](https://git.citizenfive.fr/Citizenfive-fr/-/packages/con
 
 Dans la [release](https://git.citizenfive.fr/Citizenfive-fr/Clea/releases), télécharge, en plus du fichier de l'app (`.deb` ou `.AppImage`) :
 
-- `SHA256SUMS` : la liste des empreintes des fichiers de l'app ;
-- `SHA256SUMS.sigstore.json` : la signature de cette liste.
+- `SHA512SUMS` : la liste des empreintes des fichiers de l'app ;
+- `SHA512SUMS.sigstore.json` : la signature de cette liste par cosign ;
+- `SHA512SUMS.slhdsa` : sa signature avec OpenSSL.
 
 Mets tout dans le même dossier, avec `cosign.pub`, puis :
 
 ```bash
-cosign verify-blob --key cosign.pub --bundle SHA256SUMS.sigstore.json SHA256SUMS
-sha256sum -c --ignore-missing SHA256SUMS
+cosign verify-blob --key cosign.pub --bundle SHA512SUMS.sigstore.json SHA512SUMS
+sha512sum -c --ignore-missing SHA512SUMS
 ```
 
 - La première commande prouve que la liste des empreintes vient du projet. Réponse attendue : `Verified OK`.
 - La seconde vérifie que ton fichier correspond à la liste. Réponse attendue, par exemple : `clea_X.Y.Z_amd64.deb: OK`.
 
 Les deux doivent réussir.
+
+Pour vérifier aussi la signature avec OpenSSL, avec `slh-dsa.pub` dans le même dossier :
+
+```bash
+openssl pkeyutl -verify -rawin -pubin -inkey slh-dsa.pub -in SHA512SUMS -sigfile SHA512SUMS.slhdsa
+```
+
+Réponse attendue : `Signature Verified Successfully`.
 
 ## Si la vérification échoue
 

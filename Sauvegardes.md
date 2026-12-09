@@ -1,6 +1,6 @@
 # Sauvegardes
 
-Cléa sauvegarde toute sa base de données dans des fichiers chiffrés. Le serveur peut les créer, mais pas les relire : seule ta **clé de sauvegarde**, gardée hors du serveur, permet de les restaurer. Une sauvegarde volée sur le serveur ne révèle donc rien.
+Cléa sauvegarde toute sa base de données dans des fichiers chiffrés. Le serveur peut les créer, mais pas les relire : seule ta **clé de sauvegarde**, gardée hors du serveur, permet de les restaurer. Une sauvegarde volée sur le serveur ne révèle donc rien. Les fichiers sont chiffrés avec HPKE (ML-KEM-1024 + P-384, HKDF-SHA384, AES-256-GCM).
 
 ## Ce qu'il faut savoir avant
 
@@ -26,7 +26,7 @@ La restauration ne se fait pas depuis l'app : seulement sur le serveur, par la p
 
 1. Côté serveur, la variable `BACKUP_DIR` doit indiquer un dossier. C'est déjà le cas avec le `docker-compose.yml` de la page [Installation](Installation) (`/app/backups`, dans le volume `backups`). Sans elle, la page **Sauvegardes** indique que les sauvegardes ne sont pas configurées.
 2. Avec le compte propriétaire, ouvre la page **Sauvegardes** et clique sur **Activer les sauvegardes** (ton mot de passe est demandé).
-3. Cléa affiche ta **clé de sauvegarde** (`CLEA-BACKUP-KEY-…`), une seule fois. Imprime-la et range-la hors du serveur, comme tes autres clés. Sans elle, aucune sauvegarde ne peut être restaurée.
+3. Cléa affiche ta **clé de sauvegarde** (`CLEA-BACKUP-KEY-V2-…`), une seule fois. Imprime-la et range-la hors du serveur, comme tes autres clés. Sans elle, aucune sauvegarde ne peut être restaurée.
 
 ## Fréquence et conservation
 
@@ -44,7 +44,7 @@ Le bouton **Sauvegarder maintenant** fait une sauvegarde tout de suite, quelle q
 Chaque sauvegarde fait deux fichiers dans `BACKUP_DIR` :
 
 - `clea-<date>-<identifiant>.backup` : la sauvegarde chiffrée ;
-- `clea-<date>-<identifiant>.backup.sha256` : son **empreinte**, qui permet de vérifier que le fichier n'a pas été abîmé ou modifié.
+- `clea-<date>-<identifiant>.backup.sha512` : son **empreinte**, qui permet de vérifier que le fichier n'a pas été abîmé ou modifié.
 
 Garde toujours les deux ensemble.
 
@@ -65,10 +65,10 @@ Fais-le régulièrement, et automatise-le si tu peux : une sauvegarde qui n'exis
 
 ## Vérifier
 
-- **Une copie** : dans le dossier qui contient les fichiers `.backup` et `.sha256`, cette commande vérifie que chaque copie est intacte, sans Cléa et sans la clé :
+- **Une copie** : dans le dossier qui contient les fichiers `.backup` et `.sha512`, cette commande vérifie que chaque copie est intacte, sans Cléa et sans la clé :
 
   ```bash
-  sha256sum -c *.sha256
+  sha512sum -c *.sha512
   ```
 
 - **Sur le serveur** : `docker compose exec app ./clea backup-verify` vérifie toutes les sauvegardes du dossier.
