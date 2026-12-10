@@ -47,7 +47,7 @@ Tu peux aussi mettre la clé dans un fichier à part et indiquer son chemin avec
 
 ## 3. Crée le fichier `docker-compose.yml`
 
-**Version de l'image** : à la ligne `image:` du service `app`, remplace `X.Y.Z` par la dernière version publiée : c'est celle en haut de la page des [releases](https://git.citizenfive.fr/Citizenfive-fr/Clea/releases), sans le `v` (par exemple `0.2.1`). Tant que Cléa est en pré-version, il faut indiquer ce numéro exact, car l'étiquette `latest` n'est pas encore publiée.
+**Version de l'image** : à la ligne `image:` du service `app`, remplace `X.Y.Z` par la dernière version publiée : c'est celle en haut de la page des [releases](https://github.com/Citizenfive-fr/Clea/releases), sans le `v` (par exemple `0.2.1`). Tant que Cléa est en pré-version, il faut indiquer ce numéro exact, car l'étiquette `latest` n'est pas encore publiée.
 
 ```yaml
 services:
@@ -67,7 +67,7 @@ services:
       retries: 5
 
   app:
-    image: git.citizenfive.fr/citizenfive-fr/clea:X.Y.Z
+    image: ghcr.io/citizenfive-fr/clea:X.Y.Z
     restart: unless-stopped
     depends_on:
       db:

@@ -7,7 +7,7 @@ Cléa n'envoie aucune télémétrie (pas de statistiques d'usage, pas de rapport
 | Quand | Vers | Ce qui est envoyé |
 |---|---|---|
 | Quelqu'un ouvre la page **Actualités** | `www.cnil.fr` et `www.edpb.europa.eu` (leurs flux d'actualités) | une demande de lecture du flux, avec l'identifiant neutre `Mozilla/5.0` : le site ne sait pas que c'est Cléa. Rien sur ton organisation ni sur la personne qui consulte la page. |
-| La personne qui installe et gère Cléa lance `clea update-check` | `git.citizenfive.fr` (la forge du projet) | une demande de la dernière version stable. Ni ta version (la comparaison se fait chez toi), ni identifiant de logiciel, ni cookie. |
+| La personne qui installe et gère Cléa lance `clea update-check` | aucune connexion pour l'instant | la commande est désactivée le temps du passage du projet sur GitHub : elle ne contacte rien et renvoie vers la page des releases. |
 
 Pour les Actualités, Cléa garde les flux 10 minutes en mémoire : plusieurs personnes qui ouvrent la page dans ce délai ne déclenchent qu'une seule demande. Rien n'est enregistré dans la base, à part les favoris que ton équipe choisit.
 

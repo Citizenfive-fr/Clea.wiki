@@ -8,14 +8,20 @@ L'image Docker et l'app de bureau sont **signées** par le projet. Vérifier la 
 - **La clé publique du projet**, `cosign.pub` :
 
   ```bash
-  curl -fsSLO https://git.citizenfive.fr/Citizenfive-fr/Clea/raw/branch/main/cosign.pub
+  curl -fsSLO https://raw.githubusercontent.com/Citizenfive-fr/Clea/main/cosign.pub
+  ```
+
+  Pour une version jusqu'à 0.3.7, publiée avant le passage sur GitHub, prends `cosign-forge.pub` à la place, et remplace `cosign.pub` par `cosign-forge.pub` dans les commandes plus bas :
+
+  ```bash
+  curl -fsSLO https://raw.githubusercontent.com/Citizenfive-fr/Clea/main/cosign-forge.pub
   ```
 
 - **OpenSSL**, version 3.5 ou plus récente.
 - **La clé publique du projet**, `slh-dsa.pub` :
 
   ```bash
-  curl -fsSLO https://git.citizenfive.fr/Citizenfive-fr/Clea/raw/branch/main/slh-dsa.pub
+  curl -fsSLO https://raw.githubusercontent.com/Citizenfive-fr/Clea/main/slh-dsa.pub
   ```
 
 - `sha512sum`, pour l'app de bureau.
@@ -25,13 +31,13 @@ L'image Docker et l'app de bureau sont **signées** par le projet. Vérifier la 
 Remplace `X.Y.Z` par la version que tu installes :
 
 ```bash
-cosign verify --key cosign.pub git.citizenfive.fr/citizenfive-fr/clea:X.Y.Z
+cosign verify --key cosign.pub ghcr.io/citizenfive-fr/clea:X.Y.Z
 ```
 
 Si tout va bien, cosign affiche :
 
 ```
-Verification for git.citizenfive.fr/citizenfive-fr/clea:X.Y.Z --
+Verification for ghcr.io/citizenfive-fr/clea:X.Y.Z --
 The following checks were performed on each of these signatures:
   - The cosign claims were validated
   - Existence of the claims in the transparency log was verified offline
@@ -40,11 +46,11 @@ The following checks were performed on each of these signatures:
 
 Si l'image n'est pas signée par le projet, cosign affiche une erreur (`no matching signatures`).
 
-Sur la [page du paquet](https://git.citizenfive.fr/Citizenfive-fr/-/packages/container/clea), les étiquettes qui commencent par `sha256-` et finissent par `.sig` sont ces signatures, pas des versions à installer.
+Sur la [page du paquet](https://github.com/Citizenfive-fr/Clea/pkgs/container/clea), les étiquettes qui commencent par `sha256-` et finissent par `.sig` sont ces signatures, pas des versions à installer.
 
 ## L'app de bureau
 
-Dans la [release](https://git.citizenfive.fr/Citizenfive-fr/Clea/releases), télécharge, en plus du fichier de l'app (`.deb` ou `.AppImage`) :
+Dans la [release](https://github.com/Citizenfive-fr/Clea/releases), télécharge, en plus du fichier de l'app (`.deb` ou `.AppImage`) :
 
 - `SHA512SUMS` : la liste des empreintes des fichiers de l'app ;
 - `SHA512SUMS.sigstore.json` : la signature de cette liste par cosign ;
@@ -72,4 +78,4 @@ Réponse attendue : `Signature Verified Successfully`.
 
 ## Si la vérification échoue
 
-N'installe pas le fichier. Retélécharge-le depuis la forge, et vérifie que `cosign.pub` vient bien de l'adresse ci-dessus. Si l'échec continue, c'est peut-être une tentative de fausse version : préviens le projet sans l'annoncer publiquement, comme expliqué dans [SECURITY.md](https://git.citizenfive.fr/Citizenfive-fr/Clea/src/branch/main/SECURITY.md).
+N'installe pas le fichier. Retélécharge-le depuis GitHub, et vérifie que `cosign.pub` vient bien de l'adresse ci-dessus, et que tu utilises la bonne clé pour la version. Si l'échec continue, c'est peut-être une tentative de fausse version : préviens le projet sans l'annoncer publiquement, comme expliqué dans [SECURITY.md](https://github.com/Citizenfive-fr/Clea/blob/main/SECURITY.md).

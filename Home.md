@@ -1,6 +1,6 @@
 # Documentation de Cléa
 
-Ce wiki explique comment installer Cléa, la faire tourner et protéger les données qu'elle contient. Pour découvrir le projet (ce qu'il est, pourquoi il existe), commence par le [README](https://git.citizenfive.fr/Citizenfive-fr/Clea).
+Ce wiki explique comment installer Cléa, la faire tourner et protéger les données qu'elle contient. Pour découvrir le projet (ce qu'il est, pourquoi il existe), commence par le [README](https://github.com/Citizenfive-fr/Clea).
 
 ## Sommaire
 
@@ -33,4 +33,4 @@ Pour la personne qui installe et gère Cléa sur un serveur.
 
 Je suis DPO de métier, ce qui a motivé la création de cet outil. Ce projet est indépendant de mon activité de DPO : il est utilisable entièrement sans recourir à mes services. L'outil t'accompagne dans ta conformité, mais il ne la garantit pas, ne la fait pas à ta place et ne remplace pas l'avis d'un professionnel ; chaque organisation reste responsable de ses traitements (conformément au RGPD).
 
-Ce qui encadre l'utilisation de Cléa, c'est sa licence : l'[AGPL-3.0](https://git.citizenfive.fr/Citizenfive-fr/Clea/src/branch/main/LICENSE).
+Ce qui encadre l'utilisation de Cléa, c'est sa licence : l'[AGPL-3.0](https://github.com/Citizenfive-fr/Clea/blob/main/LICENSE).

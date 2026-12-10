@@ -6,7 +6,7 @@ Elle est en essai, et pour l'instant seulement pour **Linux**.
 
 ## Installer
 
-Chaque [release](https://git.citizenfive.fr/Citizenfive-fr/Clea/releases) propose l'app en deux formats :
+Chaque [release](https://github.com/Citizenfive-fr/Clea/releases) propose l'app en deux formats :
 
 | Format | Pour | Mises à jour du moteur web |
 |---|---|---|

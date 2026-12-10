@@ -4,14 +4,8 @@ Les nouvelles versions de Cléa apportent des corrections, parfois de sécurité
 
 ## Savoir s'il y a une nouvelle version
 
-- Sur la forge : la page des [releases](https://git.citizenfive.fr/Citizenfive-fr/Clea/releases).
-- Depuis ton serveur :
-
-  ```bash
-  docker compose exec app ./clea update-check
-  ```
-
-  Cléa demande à la forge quelle est la dernière version stable, et compare avec la tienne. Elle n'envoie rien sur ton installation (voir [Connexions sortantes](Connexions-sortantes)). Tant que Cléa n'existe qu'en pré-version, elle répond qu'aucune version stable n'est publiée : regarde alors la page des releases.
+- Sur GitHub : la page des [releases](https://github.com/Citizenfive-fr/Clea/releases).
+- `clea update-check` est désactivé pour l'instant, le temps du passage du projet sur GitHub : il ne contacte rien et renvoie vers la page des releases.
 
 ## Avant de mettre à jour
 

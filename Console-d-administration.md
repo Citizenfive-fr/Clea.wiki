@@ -51,7 +51,7 @@ Chaque action du menu existe en commande. Avec Docker :
 | `docker compose run --rm -T app rotate-key - < nouvelle-cle.txt` | changer la clé maîtresse | **oui** |
 | `docker compose run --rm -T app recover - < secours.txt` | récupérer avec la clé de secours | **oui** |
 | `docker compose exec app ./clea new-recovery-key` | créer une nouvelle clé de secours | non |
-| `docker compose exec app ./clea update-check` | vérifier les mises à jour | non |
+| `docker compose exec app ./clea update-check` | vérifier les mises à jour (désactivé pour l'instant) | non |
 | `docker compose exec app ./clea audit` | lire le journal d'audit | non |
 | `docker compose exec app ./clea help` | afficher l'aide | non |
 

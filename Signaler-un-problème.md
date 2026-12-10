@@ -1,14 +1,14 @@
 # Signaler un problème
 
-Les retours se font dans les [issues de la forge](https://git.citizenfive.fr/Citizenfive-fr/Clea/issues) du projet (il faut un compte sur la forge). Le dépôt GitHub n'est qu'une copie : ses issues sont fermées.
+Les retours se font dans les [issues](https://github.com/Citizenfive-fr/Clea/issues) du projet sur GitHub (il faut un compte GitHub).
 
 ## Une faille de sécurité ?
 
-**N'ouvre pas d'issue** : elle serait visible par tout le monde avant d'être corrigée. Écris directement au projet, comme expliqué dans [SECURITY.md](https://git.citizenfive.fr/Citizenfive-fr/Clea/src/branch/main/SECURITY.md).
+**N'ouvre pas d'issue** : elle serait visible par tout le monde avant d'être corrigée. Écris directement au projet, comme expliqué dans [SECURITY.md](https://github.com/Citizenfive-fr/Clea/blob/main/SECURITY.md).
 
 ## Choisir le bon modèle
 
-Quand tu crées une issue, la forge te propose trois modèles :
+Quand tu crées une issue, GitHub te propose trois modèles :
 
 | Modèle | Pour |
 |---|---|
@@ -28,4 +28,4 @@ Avant d'en ouvrir une, regarde si une issue proche n'existe pas déjà.
 
 Une issue est publique. **N'y colle jamais de données réelles** : ni données personnelles (noms, adresses email, adresses IP), ni contenu de ta conformité, ni clé, ni extrait du `.env`. Remplace-les par des exemples (`personne@exemple.fr`, `192.0.2.1`…), et relis les journaux avant de les copier : ils contiennent parfois des adresses ou des noms.
 
-Si tu as collé une donnée réelle par erreur, modifier l'issue ne suffit pas : la forge garde l'historique des modifications. Préviens le projet pour qu'elle soit supprimée.
+Si tu as collé une donnée réelle par erreur, modifier l'issue ne suffit pas : GitHub garde l'historique des modifications. Préviens le projet pour qu'elle soit supprimée.
